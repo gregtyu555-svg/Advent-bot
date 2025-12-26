@@ -1,0 +1,50 @@
+import TelegramBot from "node-telegram-bot-api";
+
+const token = process.env.BOT_TOKEN;
+const bot = new TelegramBot(token, { polling: true });
+
+const gifts = {
+  26: "🎄 26 декабря — мини-факт: ёлки раньше украшали яблоками.",
+  27: "😂 27 декабря — шутка: Новый год близко, а планы всё дальше.",
+  28: "🎯 28 декабря — задание: убери одну ненужную вещь.",
+  29: "🔮 29 декабря — предсказание: впереди неожиданная встреча.",
+  30: "🎁 30 декабря — напоминание: ты уже хорошо справляешься.",
+  31: "🎆 31 декабря — С НОВЫМ ГОДОМ! Пусть он будет сильным 💫"
+};
+
+bot.onText(/\/start/, (msg) => {
+  bot.sendMessage(
+    msg.chat.id,
+    "🎄 Новогодний адвент-календарь\n\nНажми кнопку 👇",
+    {
+      reply_markup: {
+        keyboard: [["🎁 Открыть сегодняшний день"]],
+        resize_keyboard: true
+      }
+    }
+  );
+});
+
+bot.on("message", (msg) => {
+  if (msg.text === "🎁 Открыть сегодняшний день") {
+    const today = new Date().getDate();
+    const gift = gifts[today];
+
+    if (gift) {
+      bot.sendMessage(msg.chat.id, gift);
+    } else {
+      bot.sendMessage(
+        msg.chat.id,
+        "⏳ Сегодня подарка нет. Приходи завтра 🎄"
+      );
+    }
+  }
+});
+{
+  "name": "advent-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
